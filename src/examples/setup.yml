@@ -9,7 +9,7 @@ usage:
   version: 2.1
 
   orbs:
-    checkout: rynkowsg/gpg@0.1.0
+    checkout: rynkowsg/gpg@0.1.1
 
   jobs:
     test:
