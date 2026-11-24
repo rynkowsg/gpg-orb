@@ -19,19 +19,22 @@ if [ -z "${SHELL_GR_DIR:-}" ]; then
   SCRIPT_PATH="$([[ ! "${SCRIPT_PATH_1}" =~ /bash$ ]] && readlink -f "${SCRIPT_PATH_1}" || echo "")"
   SCRIPT_DIR="$([ -n "${SCRIPT_PATH}" ] && (cd "$(dirname "${SCRIPT_PATH}")" && pwd -P) || echo "")"
   ROOT_DIR="$([ -n "${SCRIPT_DIR}" ] && (cd "${SCRIPT_DIR}/../.." && pwd -P) || echo "/tmp")"
-  SHELL_GR_DIR="${ROOT_DIR}/.github_deps/rynkowsg/shell-gr@01e853a"
+  SHELL_GR_DIR="${ROOT_DIR}/.github_deps/rynkowsg/shell-gr@v0.9.0"
 fi
 # Library Sourcing
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/color.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/color.bash
 # source "${SHELL_GR_DIR}/lib/color.bash" # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # shellcheck disable=SC2034
 GREEN=$(printf '\033[32m')
+# shellcheck disable=SC2034
 RED=$(printf '\033[31m')
+# shellcheck disable=SC2034
 YELLOW=$(printf '\033[33m')
+# shellcheck disable=SC2034
 NC=$(printf '\033[0m')
 
 # Color enabled by default
@@ -44,10 +47,10 @@ is_color() {
   esac
 }
 # source "${SHELL_GR_DIR}/lib/color.bash" # END
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/circleci.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/circleci.bash
 # source "${SHELL_GR_DIR}/lib/circleci.bash" # fix_home_in_old_images, print_common_debug_info # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # Path Initialization
@@ -96,10 +99,10 @@ print_common_debug_info() {
   printf "%s\n" ""
 }
 # source "${SHELL_GR_DIR}/lib/circleci.bash" # fix_home_in_old_images, print_common_debug_info # END
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/error.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/error.bash
 # source "${SHELL_GR_DIR}/lib/error.bash" # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # Path Initialization
@@ -134,6 +137,13 @@ error_exit() {
 fail() {
   printf "%s\n" "$*" >&2
   exit 1
+}
+
+fail_code() {
+  local code="$1"
+  shift
+  printf "%s\n" "$*" >&2
+  exit "${code}"
 }
 
 assert_command_exist() {
@@ -177,10 +187,10 @@ run_with_unset_e() {
   return $res
 }
 # source "${SHELL_GR_DIR}/lib/error.bash" # END
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/mask.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/mask.bash
 # source "${SHELL_GR_DIR}/lib/mask.bash" # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # Function to mask the input with asterisks
@@ -190,7 +200,7 @@ mask() {
   echo "${masked}"
 }
 # source "${SHELL_GR_DIR}/lib/mask.bash" # END
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/normalize.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/normalize.bash
 # source "${SHELL_GR_DIR}/lib/normalize.bash" # GR_NORMALIZE__normalize # BEGIN
 #!/usr/bin/env bash
 # Copyright (c) 2024. All rights reserved.
@@ -209,7 +219,7 @@ fi
 # Library Sourcing
 # source "${_SHELL_GR_DIR}/lib/log.bash" # log_debug # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # Path Initialization
@@ -226,7 +236,7 @@ fi
 # source "${_SHELL_GR_DIR}/lib/color.bash" # NC, RED, YELLOW, is_color # SKIPPED
 # source "${_SHELL_GR_DIR}/lib/debug.bash" # is_debug # BEGIN
 #!/usr/bin/env bash
-# Copyright (c) 2024 Greg Rynkowski. All rights reserved.
+# Copyright (c) 2024-2026 Greg Rynkowski. All rights reserved.
 # License: MIT License
 
 # Debug disabled by default

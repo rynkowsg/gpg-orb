@@ -19,18 +19,18 @@ if [ -z "${SHELL_GR_DIR:-}" ]; then
   SCRIPT_PATH="$([[ ! "${SCRIPT_PATH_1}" =~ /bash$ ]] && readlink -f "${SCRIPT_PATH_1}" || echo "")"
   SCRIPT_DIR="$([ -n "${SCRIPT_PATH}" ] && (cd "$(dirname "${SCRIPT_PATH}")" && pwd -P) || echo "")"
   ROOT_DIR="$([ -n "${SCRIPT_DIR}" ] && (cd "${SCRIPT_DIR}/../.." && pwd -P) || echo "/tmp")"
-  SHELL_GR_DIR="${ROOT_DIR}/.github_deps/rynkowsg/shell-gr@01e853a"
+  SHELL_GR_DIR="${ROOT_DIR}/.github_deps/rynkowsg/shell-gr@v0.9.0"
 fi
 # Library Sourcing
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/color.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/color.bash
 source "${SHELL_GR_DIR}/lib/color.bash"
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/circleci.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/circleci.bash
 source "${SHELL_GR_DIR}/lib/circleci.bash" # fix_home_in_old_images, print_common_debug_info
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/error.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/error.bash
 source "${SHELL_GR_DIR}/lib/error.bash"
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/mask.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/mask.bash
 source "${SHELL_GR_DIR}/lib/mask.bash"
-# shellcheck source=.github_deps/rynkowsg/shell-gr@01e853a/lib/normalize.bash
+# shellcheck source=.github_deps/rynkowsg/shell-gr@v0.9.0/lib/normalize.bash
 source "${SHELL_GR_DIR}/lib/normalize.bash" # GR_NORMALIZE__normalize
 
 #################################################
